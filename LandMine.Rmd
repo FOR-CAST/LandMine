@@ -45,8 +45,8 @@ Require::Require(
   update = FALSE
 )
 
-if (interactive() && requireNamespace("SpaDES.project", quietly = TRUE)) {
-  workingDir <- SpaDES.project::findProjectPath() ## e.g., ~/GitHub/LandWeb
+if (interactive()) {
+  workingDir <- workflowtools::project_path() ## e.g., ~/GitHub/LandWeb
   moduleDir <- file.path(workingDir, "modules") |> fs::path_norm()
 } else {
   ## e.g., when rendering module Rmd
